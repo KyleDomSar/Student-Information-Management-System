@@ -280,39 +280,11 @@ class DemoPresentationSeeder extends Seeder
                 }
             }
 
-            // Sample visitor time-out history for the first five demo students.
-            $timeoutDates = [
-                '2026-11-19 15:30:00',
-                '2026-11-20 16:05:00',
-                '2026-11-21 14:45:00',
-                '2026-11-22 17:10:00',
-                '2026-11-23 15:55:00',
-            ];
-
-            foreach (array_slice($demoStudents, 0, count($timeoutDates)) as $index => $student) {
-                $timeout = $student->visitorTimeouts()->firstOrCreate([
-                    'time_out_at' => $timeoutDates[$index],
-                ]);
-
-                AuditLog::firstOrCreate(
-                    [
-                        'action' => 'student.visitor_timeout.recorded',
-                        'target_type' => 'StudentVisitorTimeout',
-                        'target_id' => $timeout->id,
-                        'description' => '[DEMO] Presentation sample Visitor Time-Out record.',
-                    ],
-                    [
-                        'user_id' => $staff->id,
-                        'created_at' => Carbon::parse($timeoutDates[$index])->addMinutes(2),
-                    ],
-                );
-            }
-
             $this->command?->info('Presentation demo data is ready.');
             $this->command?->line('Demo staff login: registrar.demo@sims.test');
             $this->command?->line('Demo student login: alyssa.santos.demo@sims.test');
             $this->command?->line('Demo password for both: Demo@2026!');
-            $this->command?->line('Created or updated 11 fictional student profiles, sample sections, enrollments, visitor time-outs, and audit logs.');
+            $this->command?->line('Created or updated 11 fictional student profiles, sample sections, enrollments, and audit logs.');
         });
     }
 }
