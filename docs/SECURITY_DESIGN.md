@@ -46,7 +46,6 @@ The system records important actions, including:
 - Student account activation/deactivation.
 - Enrollment record creation.
 - Program and section maintenance.
-- Student Visitor Time-Out recording.
 - Staff account and role changes.
 
 Audit descriptions do not include passwords or session tokens. Only Administrators can access the audit-log viewer.
