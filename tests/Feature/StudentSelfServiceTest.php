@@ -53,7 +53,7 @@ class StudentSelfServiceTest extends TestCase
                 'name' => 'Unauthorized Name Change',
                 'email' => 'unauthorized.change@example.test',
             ])
-            ->assertNotFound();
+            ->assertMethodNotAllowed();
 
         $this->assertDatabaseHas('users', [
             'id' => $student->user_id,
