@@ -16,9 +16,9 @@
             --brand: #007a33;
             --brand-dark: #005a26;
             --canvas: #f3f8f1;
-            --sidebar: #ffd600;
-            --sidebar-ink: #064b28;
-            --sidebar-muted: #376b4d;
+            --sidebar: #f7faf7;
+            --sidebar-ink: #16452a;
+            --sidebar-muted: #718779;
             --line: #dfe9dc;
             --surface-shadow: 0 10px 28px rgba(25, 42, 70, .055);
         }
@@ -65,14 +65,14 @@
             display: flex;
             flex-direction: column;
             color: var(--sidebar-ink);
-            background: linear-gradient(180deg, #ffe14a 0%, #ffd600 100%);
-            border-right: 1px solid rgba(0,90,38,.16);
+            background: linear-gradient(180deg, #fbfdfb 0%, #f3f8f3 100%);
+            border-right: 1px solid #e1ebe2;
             scrollbar-width: thin;
-            scrollbar-color: rgba(0,90,38,.32) transparent;
+            scrollbar-color: rgba(0,90,38,.2) transparent;
             z-index: 1020;
         }
         .sidebar::-webkit-scrollbar { width: 6px; }
-        .sidebar::-webkit-scrollbar-thumb { background: rgba(0,90,38,.32); border-radius: 20px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(0,90,38,.2); border-radius: 20px; }
 
         .sidebar-brand {
             display: flex;
@@ -118,7 +118,7 @@
             padding: 10px 12px;
             border: 1px solid transparent;
             border-radius: 11px;
-            color: #174f31;
+            color: #365944;
             font-size: .9rem;
             font-weight: 550;
             transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
@@ -132,19 +132,19 @@
         }
         .sidebar .nav-link:hover {
             transform: translateX(2px);
-            background: rgba(0,90,38,.09);
-            color: #003f20;
+            background: #e9f2ea;
+            color: #005a26;
         }
         .sidebar .nav-link.active {
-            border-color: #005a26;
-            background: #007a33;
-            color: #fff;
-            box-shadow: inset 4px 0 0 #fff2a6, 0 3px 9px rgba(0,90,38,.13);
+            border-color: #d7e8d9;
+            background: #e8f3e9;
+            color: #005a26;
+            box-shadow: inset 3px 0 0 #007a33;
         }
         .sidebar-footer {
             margin-top: auto;
             padding: 17px 7px 0;
-            border-top: 1px solid rgba(0,90,38,.24);
+            border-top: 1px solid #dfe9e0;
         }
         .sidebar-footer .user-meta { min-width: 0; }
         .sidebar-footer .user-meta .user-name {
@@ -161,12 +161,12 @@
         .sidebar-footer .btn {
             min-height: 39px;
             margin-top: 14px;
-            border-color: rgba(0,90,38,.42);
-            color: var(--sidebar-ink);
+            border-color: #cbdccc;
+            color: #315b3d;
             border-radius: 9px;
             font-weight: 600;
         }
-        .sidebar-footer .btn:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+        .sidebar-footer .btn:hover { background: #e7f1e8; border-color: #a9c9ad; color: #005a26; }
 
         .main-area { min-width: 0; min-height: 100vh; flex: 1 1 auto; }
         .topbar {
