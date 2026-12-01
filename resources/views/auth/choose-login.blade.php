@@ -31,7 +31,6 @@
                 </a>
             </div>
         </div>
-        <p class="small muted text-center mt-4 mb-0">Accounts are provided by the school administrator. Public registration is disabled.</p>
     </div>
 </div>
 @endsection
