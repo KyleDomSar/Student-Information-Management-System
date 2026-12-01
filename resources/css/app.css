@@ -3,14 +3,57 @@
 
 :root {
     color-scheme: light;
-}
-
-:root {
-    color-scheme: light;
     --cvsu-green: #007a33;
     --cvsu-green-dark: #005a26;
     --cvsu-bright-green: #00a83b;
     --cvsu-yellow: #ffd600;
+}
+
+.password-toggle-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-toggle-input {
+    padding-right: 3rem !important;
+}
+
+.password-toggle-button {
+    position: absolute;
+    top: 0;
+    right: .35rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0 .625rem .625rem 0;
+    background: transparent;
+    color: var(--cvsu-green, #007a33);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.password-toggle-button i {
+    font-size: 1.1rem;
+}
+
+.password-toggle-button:hover {
+    background: #eaf6ec;
+    color: var(--cvsu-green-dark, #005a26);
+}
+
+.password-toggle-button:focus-visible {
+    outline: 2px solid var(--cvsu-green, #007a33);
+    outline-offset: -3px;
+}
+
+.password-toggle-button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
 }
 
 body {
