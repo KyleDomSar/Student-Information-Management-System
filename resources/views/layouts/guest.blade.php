@@ -4,16 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#007A33">
+    <link rel="icon" type="image/png" href="{{ asset('images/cvsu-emblem.png') }}">
     <title>@yield('title', 'Sign in') | {{ config('app.name', 'SIMS') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
-            --sims-ink: #15243b;
-            --sims-muted: #718096;
-            --sims-blue: #3157d5;
-            --sims-blue-dark: #2446b6;
-            --sims-bg: #f4f7fc;
-            --sims-line: #e5eaf2;
+            --sims-ink: #173522;
+            --sims-muted: #6b7f70;
+            --sims-blue: #007a33;
+            --sims-blue-dark: #005a26;
+            --sims-bg: #f3f8f1;
+            --sims-line: #dfe9dc;
         }
         * { box-sizing: border-box; }
         body {
@@ -21,8 +23,8 @@
             display: flex;
             flex-direction: column;
             background:
-                radial-gradient(circle at 12% 8%, rgba(91,125,245,.15), transparent 29rem),
-                radial-gradient(circle at 92% 88%, rgba(19,139,120,.09), transparent 26rem),
+                radial-gradient(circle at 12% 8%, rgba(0,168,55,.13), transparent 29rem),
+                radial-gradient(circle at 92% 88%, rgba(255,214,0,.10), transparent 26rem),
                 var(--sims-bg);
             color: var(--sims-ink);
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -40,8 +42,9 @@
             color: #fff;
             font-size: 1.05rem;
             font-weight: 800;
-            box-shadow: 0 7px 18px rgba(49,87,213,.22);
+            box-shadow: 0 7px 18px rgba(0,122,51,.20);
         }
+        .guest-brand-emblem { width: 48px; height: 48px; object-fit: contain; flex: 0 0 48px; }
         .guest-brand-name { font-size: 1.12rem; font-weight: 780; letter-spacing: -.035em; }
         .guest-brand-subtitle { display: block; color: var(--sims-muted); font-size: .73rem; font-weight: 500; letter-spacing: 0; }
         .auth-card {
@@ -60,8 +63,8 @@
             color: var(--sims-ink);
         }
         .form-control:focus {
-            border-color: #8299f0;
-            box-shadow: 0 0 0 .2rem rgba(49,87,213,.12);
+            border-color: #83bd91;
+            box-shadow: 0 0 0 .2rem rgba(0,122,51,.12);
         }
         .btn-sims {
             min-height: 48px;
@@ -70,13 +73,13 @@
             border-color: var(--sims-blue);
             color: #fff;
             font-weight: 700;
-            box-shadow: 0 5px 13px rgba(49,87,213,.16);
+            box-shadow: 0 5px 13px rgba(0,122,51,.16);
             transition: transform .16s ease, background .16s ease;
         }
         .btn-sims:hover { transform: translateY(-1px); background: var(--sims-blue-dark); border-color: var(--sims-blue-dark); color: #fff; }
         .muted { color: var(--sims-muted) !important; }
         .guest-footer { margin-top: auto; }
-        :focus-visible { outline: 3px solid rgba(49,87,213,.3); outline-offset: 2px; }
+        :focus-visible { outline: 3px solid rgba(0,122,51,.30); outline-offset: 2px; }
         @media (max-width: 575px) {
             .guest-nav { padding-top: 18px; padding-bottom: 18px; }
             .auth-card { border-radius: 17px; }
@@ -89,7 +92,7 @@
 <body>
     <nav class="container guest-nav">
         <a href="{{ route('login', [], false) }}" class="guest-brand">
-            <span class="brand-mark">S</span>
+            <img class="guest-brand-emblem" src="{{ asset('images/cvsu-emblem.png') }}" alt="Cavite State University emblem">
             <span class="guest-brand-name">SIMS<span class="guest-brand-subtitle">Student Information Management System</span></span>
         </a>
     </nav>
