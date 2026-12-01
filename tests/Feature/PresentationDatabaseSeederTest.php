@@ -12,6 +12,7 @@ use App\Models\YearLevel;
 use Database\Seeders\PresentationDatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class PresentationDatabaseSeederTest extends TestCase
@@ -42,6 +43,7 @@ class PresentationDatabaseSeederTest extends TestCase
 
         // Enrollment and Student Portal modules.
         $this->assertSame(86, Enrollment::count());
+        $this->assertFalse(Schema::hasTable('student_visitor_timeouts'));
         $this->assertGreaterThan(150, AuditLog::count());
 
         $this->assertDatabaseHas('students', [
