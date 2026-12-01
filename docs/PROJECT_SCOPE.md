@@ -27,7 +27,7 @@ The system aims to improve record management, reduce manual paperwork, and prote
 
 - **Administrator:** student and staff accounts, roles, account activation/deactivation, authorized student-record deletion, reports, and activity-log access.
 - **Staff / Registrar:** register students, update authorized student information, manage enrollment records, assign programs/courses and sections, search records, and generate student lists and reports.
-- **Student:** view personal and academic information, update permitted personal information, change their own password, and use the Visitor Time-Out function.
+- **Student:** view personal and academic information, update permitted personal information, and change their own password.
 
 All restrictions are enforced by server-side middleware and controller validation.
 
@@ -40,7 +40,6 @@ All restrictions are enforced by server-side middleware and controller validatio
 - View program/course and year level.
 - View assigned section.
 - View academic information, when included in the project scope.
-- Record visitor time-out.
 - Update permitted personal information.
 - Change account password.
 
@@ -92,9 +91,7 @@ All restrictions are enforced by server-side middleware and controller validatio
 
 ## 6. Implementation notes
 
-The system is kept focused on the modules and permission levels listed in the approved PDF. The implementation includes student records, programs/courses, year levels, sections, enrollment history, reports, audit logs, and the Student Portal.
-
-The PDF names the Visitor Time-Out function but does not define its exact data-entry workflow. The current implementation records a server-generated timestamp for the authenticated student's own account. It does not collect visitor names or other visitor details. The intended workflow should still be confirmed with the instructor.
+The system is kept focused on the modules and permission levels currently required for the project. The implementation includes student records, programs/courses, year levels, sections, enrollment history, reports, audit logs, and the Student Portal. Visitor Time-Out is excluded from the current implementation based on the instructor's clarification that it is not required.
 
 ## 7. Data integrity rules
 
@@ -102,6 +99,6 @@ The PDF names the Visitor Time-Out function but does not define its exact data-e
 - Student self-service must not permit changes to student number, program, year level, section, or enrollment records.
 - Staff must not delete student records or manage student account activation.
 - Only Administrators can manage user roles and view activity logs.
-- Do not permanently delete student records that have enrollment or visitor time-out history.
+- Do not permanently delete student records that have enrollment history.
 - Use database transactions for related record creation and updates.
 - Use fictional student records during development and demonstrations.
