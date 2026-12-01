@@ -84,12 +84,11 @@ class PresentationDatabaseSeeder extends Seeder
             $students = $this->seedStudents($primaryStaff, $programs, $yearLevels, $sections);
 
             $this->seedEnrollments($primaryStaff, $students);
-            $this->seedVisitorTimeouts($students);
 
             $this->command?->info('Full SIMS presentation dataset is ready.');
             $this->command?->line('Accounts: 1 Admin, 10 Staff / Registrar, and 30 Student accounts.');
             $this->command?->line('Academic data: 10 programs, 6 year levels, and 102 sections.');
-            $this->command?->line('Student data: 30 profiles, 86 enrollment records, and 33 Visitor Time-Out entries.');
+            $this->command?->line('Student data: 30 profiles and 86 enrollment records.');
             $this->command?->line('Primary logins: admin.presentation@sims.test, registrar.presentation@sims.test, alyssa.santos.presentation@sims.test');
             $this->command?->line('Passwords: Admin@SIMS2026!, Staff@SIMS2026!, Student@SIMS2026!');
         });
@@ -380,43 +379,6 @@ class PresentationDatabaseSeeder extends Seeder
                     $enrollment,
                     'Presentation enrollment: '.$student->student_number.' for '.$academicYear.' '.$semester.'.',
                     $timestamp->copy()->addMinutes($index + $termIndex),
-                );
-            }
-        }
-    }
-
-    /**
-     * @param array<int, Student> $students
-     */
-    private function seedVisitorTimeouts(array $students): void
-    {
-        foreach (array_slice($students, 0, 16) as $index => $student) {
-            $dates = $index === 0
-                ? [
-                    '2026-11-18 15:30:00',
-                    '2026-11-20 16:00:00',
-                    '2026-11-24 15:45:00',
-                ]
-                : [
-                    Carbon::parse('2026-10-15 15:30:00')->addDays($index)->toDateTimeString(),
-                    Carbon::parse('2026-10-24 16:00:00')->addDays($index)->toDateTimeString(),
-                ];
-
-            foreach ($dates as $timeOutAt) {
-                $timeout = $student->visitorTimeouts()->firstOrCreate(
-                    ['time_out_at' => $timeOutAt],
-                    [
-                        'created_at' => Carbon::parse($timeOutAt),
-                        'updated_at' => Carbon::parse($timeOutAt),
-                    ],
-                );
-
-                $this->recordAudit(
-                    $student->user,
-                    'student.visitor_time_out_recorded',
-                    $timeout,
-                    'Presentation Visitor Time-Out recorded for '.$student->student_number.'.',
-                    Carbon::parse($timeOutAt)->addMinutes(2),
                 );
             }
         }
