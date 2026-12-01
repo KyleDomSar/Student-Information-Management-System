@@ -27,7 +27,7 @@ The system aims to improve record management, reduce manual paperwork, and prote
 
 - **Administrator:** student and staff accounts, roles, account activation/deactivation, authorized student-record deletion, reports, and activity-log access.
 - **Staff / Registrar:** register students, update authorized student information, manage enrollment records, assign programs/courses and sections, search records, and generate student lists and reports.
-- **Student:** view personal and academic information, update permitted personal information, and change their own password.
+- **Student:** view personal and academic information and change their own password. Name and email corrections are handled by authorized school personnel.
 
 All restrictions are enforced by server-side middleware and controller validation.
 
@@ -40,7 +40,6 @@ All restrictions are enforced by server-side middleware and controller validatio
 - View program/course and year level.
 - View assigned section.
 - View academic information, when included in the project scope.
-- Update permitted personal information.
 - Change account password.
 
 ### 3.2 Administrator Module
@@ -96,7 +95,7 @@ The system is kept focused on the modules and permission levels currently requir
 ## 7. Data integrity rules
 
 - Never expose one student's private record to another student.
-- Student self-service must not permit changes to student number, program, year level, section, or enrollment records.
+- Student self-service must not permit changes to name, email, student number, program, year level, section, or enrollment records.
 - Staff must not delete student records or manage student account activation.
 - Only Administrators can manage user roles and view activity logs.
 - Do not permanently delete student records that have enrollment history.
