@@ -96,8 +96,8 @@
             font-weight: 800;
             box-shadow: 0 6px 14px rgba(0,122,51,.22);
         }
-        .brand-emblem { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: #fff; padding: 2px; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
-        .brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .brand-emblem { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+        .brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .32)); }
         .sidebar-label {
             padding: 13px 12px 7px;
             color: #8fa0bb;
