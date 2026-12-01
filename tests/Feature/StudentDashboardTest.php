@@ -42,6 +42,7 @@ class StudentDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('href="/student/enrollments"', false)
             ->assertSee('Enrollment History')
+            ->assertDontSee('Visitor Time-Out')
             ->assertDontSee('User Management');
     }
 
@@ -53,6 +54,15 @@ class StudentDashboardTest extends TestCase
             ->get(route('student.dashboard'))
             ->assertOk()
             ->assertSee('<div class="stat-value">6</div>', false);
+    }
+
+    public function test_visitor_time_out_route_is_not_available_anymore(): void
+    {
+        $student = $this->createStudent();
+
+        $this->actingAs($student->user)
+            ->get('/student/visitor-timeouts')
+            ->assertNotFound();
     }
 
     public function test_staff_navigation_includes_enrollment_records_but_hides_admin_only_tools(): void
