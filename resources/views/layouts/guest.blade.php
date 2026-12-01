@@ -101,8 +101,5 @@
         @yield('content')
     </main>
 
-    <footer class="container guest-footer text-center small muted pb-4">
-        Cavite State University · College of Engineering and Information Technology
-    </footer>
     </body>
 </html>
