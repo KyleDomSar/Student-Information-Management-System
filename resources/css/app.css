@@ -42,7 +42,7 @@
 }
 
 .password-toggle-button:hover {
-    background: #eaf6ec;
+    background: transparent;
     color: var(--cvsu-green-dark, #005a26);
 }
 
