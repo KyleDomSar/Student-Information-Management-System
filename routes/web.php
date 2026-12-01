@@ -81,7 +81,6 @@ Route::prefix('student')
     ->group(function () {
         Route::get('/dashboard', StudentDashboardController::class)->name('dashboard');
         Route::get('/profile', ProfileController::class)->name('profile');
-        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::put('/password', [ProfileController::class, 'updatePassword'])->name('password.update');
         Route::get('/enrollments', [StudentEnrollmentController::class, 'index'])->name('enrollments.index');
         Route::get('/enrollments/{enrollment}', [StudentEnrollmentController::class, 'show'])->name('enrollments.show');
