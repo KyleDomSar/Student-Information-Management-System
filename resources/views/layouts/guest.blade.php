@@ -63,7 +63,7 @@
             color: var(--sims-ink);
         }
         .form-control:focus {
-            border-color: #8299f0;
+            border-color: #83bd91;
             box-shadow: 0 0 0 .2rem rgba(0,122,51,.12);
         }
         .btn-sims {
