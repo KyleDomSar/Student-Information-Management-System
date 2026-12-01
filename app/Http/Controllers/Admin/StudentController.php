@@ -122,7 +122,6 @@ class StudentController extends Controller
             'program',
             'yearLevelRecord',
             'section',
-            'visitorTimeouts' => fn ($query) => $query->latest('time_out_at')->limit(10),
             'enrollments' => fn ($query) => $query->latest(),
         ]);
 
@@ -263,12 +262,6 @@ class StudentController extends Controller
         if ($student->enrollments()->exists()) {
             return back()->withErrors([
                 'student' => 'This student has enrollment history and cannot be permanently deleted. Deactivate the portal account instead.',
-            ]);
-        }
-
-        if ($student->visitorTimeouts()->exists()) {
-            return back()->withErrors([
-                'student' => 'This student has visitor time-out history and cannot be permanently deleted. Deactivate the portal account instead.',
             ]);
         }
 
