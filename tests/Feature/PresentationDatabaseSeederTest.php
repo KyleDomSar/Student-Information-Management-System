@@ -7,7 +7,6 @@ use App\Models\Enrollment;
 use App\Models\Program;
 use App\Models\Section;
 use App\Models\Student;
-use App\Models\StudentVisitorTimeout;
 use App\Models\User;
 use App\Models\YearLevel;
 use Database\Seeders\PresentationDatabaseSeeder;
@@ -43,7 +42,6 @@ class PresentationDatabaseSeederTest extends TestCase
 
         // Enrollment and Student Portal modules.
         $this->assertSame(86, Enrollment::count());
-        $this->assertSame(33, StudentVisitorTimeout::count());
         $this->assertGreaterThan(150, AuditLog::count());
 
         $this->assertDatabaseHas('students', [
@@ -96,7 +94,7 @@ class PresentationDatabaseSeederTest extends TestCase
         ])->assertRedirect(route('student.dashboard'));
     }
 
-    public function test_primary_student_profile_has_enrollment_and_visitor_time_out_history(): void
+    public function test_primary_student_profile_has_enrollment_history(): void
     {
         $this->seed(PresentationDatabaseSeeder::class);
 
@@ -108,7 +106,6 @@ class PresentationDatabaseSeederTest extends TestCase
         $this->assertSame(3, $student->year_level);
         $this->assertSame('3A', $student->section()->value('code'));
         $this->assertSame(3, $student->enrollments()->count());
-        $this->assertSame(3, $student->visitorTimeouts()->count());
 
         $this->actingAs($user)
             ->get(route('student.dashboard'))
@@ -116,7 +113,7 @@ class PresentationDatabaseSeederTest extends TestCase
             ->assertSee('Alyssa Mae Santos')
             ->assertSee('2026-CEIT-0001')
             ->assertSee('Enrollment history')
-            ->assertSee('Visitor time-out');
+            ->assertDontSee('Visitor time-out');
     }
 
     public function test_presentation_seeder_is_repeatable_without_duplicate_records(): void
@@ -138,7 +135,6 @@ class PresentationDatabaseSeederTest extends TestCase
             'sections' => Section::count(),
             'students' => Student::count(),
             'enrollments' => Enrollment::count(),
-            'visitor_timeouts' => StudentVisitorTimeout::count(),
             'audit_logs' => AuditLog::count(),
         ];
     }
