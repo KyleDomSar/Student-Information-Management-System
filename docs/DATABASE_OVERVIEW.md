@@ -80,18 +80,6 @@ Stores a student's enrollment record for an academic year and semester.
 
 A unique constraint prevents duplicate records for the same student, academic year, and semester.
 
-### student_visitor_timeouts
-Stores time-out timestamps recorded through the authenticated Student Portal account.
-
-| Field | Purpose |
-|---|---|
-| id | Primary key |
-| student_id | Foreign key to students.id |
-| time_out_at | Server-generated time-out date and time |
-| created_at / updated_at | Timestamps |
-
-The application uses the authenticated user's linked student profile. A submitted form cannot choose another student ID or alter the server timestamp.
-
 ### audit_logs
 Stores important administrative and student-account activities.
 
@@ -113,7 +101,7 @@ Stores important administrative and student-account activities.
 - One program has many students and sections.
 - One year level has many students and sections.
 - One section belongs to one program and one year level.
-- One student has many enrollment records and visitor time-out records.
+- One student has many enrollment records.
 - One user may create many audit log entries.
 
 ## 3. Relationship sketch
@@ -130,8 +118,6 @@ users
   |        |                +---- year_levels
   |        |
   |        +---- enrollments
-  |        |
-  |        +---- student_visitor_timeouts
   |
   +---- audit_logs
 ```
@@ -145,4 +131,4 @@ users
 - Do not store plaintext passwords.
 - Collect only student data required by the approved project scope.
 - Query student-owned records through the authenticated student's relationship, not unrestricted IDs.
-- Preserve enrollment and visitor time-out history from permanent student deletion.
+- Preserve enrollment history from permanent student deletion.
