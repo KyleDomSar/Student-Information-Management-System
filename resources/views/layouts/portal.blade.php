@@ -366,7 +366,6 @@
                 <a class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}" href="{{ route('student.dashboard', [], false) }}" title="Overview" @if(request()->routeIs('student.dashboard')) aria-current="page" @endif><i class="bi bi-grid"></i><span>Overview</span></a>
                 <a class="nav-link {{ request()->routeIs('student.profile') ? 'active' : '' }}" href="{{ route('student.profile', [], false) }}" title="My Profile" @if(request()->routeIs('student.profile')) aria-current="page" @endif><i class="bi bi-person"></i><span>My Profile</span></a>
                 <a class="nav-link {{ request()->routeIs('student.enrollments.*') ? 'active' : '' }}" href="{{ route('student.enrollments.index', [], false) }}" title="Enrollment History" @if(request()->routeIs('student.enrollments.*')) aria-current="page" @endif><i class="bi bi-journal-check"></i><span>Enrollment History</span></a>
-                <a class="nav-link {{ request()->routeIs('student.visitor-timeouts.*') ? 'active' : '' }}" href="{{ route('student.visitor-timeouts.index', [], false) }}" title="Visitor Time-Out" @if(request()->routeIs('student.visitor-timeouts.*')) aria-current="page" @endif><i class="bi bi-clock-history"></i><span>Visitor Time-Out</span></a>
             </nav>
         @else
             <div class="sidebar-label">Workspace</div>

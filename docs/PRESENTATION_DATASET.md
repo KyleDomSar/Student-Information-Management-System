@@ -96,11 +96,9 @@ Each currently active student has three enrollment records:
 
 Inactive and graduated student profiles have historical enrollment records for 2024-2025 and 2025-2026. Total: 86 enrollment records.
 
-The first 16 students have Visitor Time-Out history. Alyssa Mae Santos has three sample records dated November 18, November 20, and November 24, 2026. Total: 33 time-out records.
-
 ## Audit Logs and Reports
 
-The seeder creates sample activity events for the seeded administrator/staff accounts, academic structure, student profiles, enrollment records, and Visitor Time-Out entries. The Reports module uses all 30 Student records, including Active, Inactive, and Graduated statuses, and both active and inactive portal accounts.
+The seeder creates sample activity events for the seeded administrator/staff accounts, academic structure, student profiles, and enrollment records. The Reports module uses all 30 Student records, including Active, Inactive, and Graduated statuses, and both active and inactive portal accounts.
 
 ## Reset and safety notes
 

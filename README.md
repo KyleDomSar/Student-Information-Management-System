@@ -36,7 +36,6 @@ All permissions are enforced on the server. Hiding a button in the interface is 
 - View personal profile, student number, program/course, year level, assigned section, and enrollment history.
 - Update permitted personal information.
 - Change account password.
-- Record Visitor Time-Out and view personal time-out history.
 
 ### Administrator Module
 - Dashboard showing registered students and basic system totals.
@@ -75,7 +74,6 @@ All permissions are enforced on the server. Hiding a button in the interface is 
 | Student dashboard | `/student/dashboard` |
 | Student profile | `/student/profile` |
 | Student password update | `/student/password` (PUT endpoint) |
-| Student visitor time-out history | `/student/visitor-timeouts` |
 | Student records | `/admin/students` |
 | Programs / Courses | `/admin/programs` |
 | Year level management | `/admin/year-levels` |
@@ -186,8 +184,7 @@ The seeder runs only in local/testing environments. It fills the modules current
 | Sections | 102 sections, including inactive examples |
 | Student Records | 30 complete profiles across the CEIT programs |
 | Enrollment Records | 86 records across multiple academic years and semesters |
-| Visitor Time-Out | 33 sample records |
-| Audit Logs | 278 sample activity events |
+| Audit Logs | 245 sample activity events |
 | Reports | Uses all 30 student records and supports all status filters |
 
 The dataset is repeatable. Running the seeder again updates or reuses the same presentation records instead of adding duplicates. It does not run through the normal `DatabaseSeeder`.
@@ -213,7 +210,6 @@ There are 9 additional Staff accounts and 29 additional Student accounts for pop
 | Section | 3A |
 | Student status | Active |
 | Enrollments | 3 records |
-| Visitor Time-Out | 3 records |
 
 To return to your original local database later, change `DB_DATABASE` back to `sims_db` in `.env`, then run `php artisan config:clear`.
 
@@ -222,7 +218,7 @@ To return to your original local database later, change `DB_DATABASE` back to `s
 
 This older opt-in seeder is for adding a larger sample dataset to an existing local database. Do not run it in the clean presentation database above when you want exactly three accounts.
 
-It creates or updates a dedicated demo Registrar account, 11 demo Student accounts, demo Sections under currently active CEIT Programs and Year Levels, sample enrollment history, Visitor Time-Out entries, and clearly labeled `[DEMO]` audit-log descriptions.
+It creates or updates a dedicated demo Registrar account, 11 demo Student accounts, demo Sections under currently active CEIT Programs and Year Levels, sample enrollment history, and clearly labeled `[DEMO]` audit-log descriptions.
 
 Run it only when you want sample data in your local database:
 
@@ -317,7 +313,7 @@ Use fictional records only. These are local configuration examples, not pre-crea
 - Student-owned information is queried through the authenticated user's student relationship.
 - Student self-service accepts only name and email. Academic identifiers and enrollment records remain staff-controlled.
 - Only Administrators can manage user roles, activate/deactivate student accounts, delete eligible student records, and view audit logs.
-- Permanent student deletion is blocked when enrollment or visitor time-out history exists.
+- Permanent student deletion is blocked when enrollment history exists.
 
 ## Documentation
 - [Project scope](docs/PROJECT_SCOPE.md)
