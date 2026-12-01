@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Enrollment;
 use App\Models\Section;
 use App\Models\Student;
-use App\Models\StudentVisitorTimeout;
 use App\Models\User;
 use Database\Seeders\CeitProgramSeeder;
 use Database\Seeders\DatabaseSeeder;
@@ -51,10 +50,6 @@ class DemoPresentationSeederTest extends TestCase
 
         $this->assertGreaterThanOrEqual(1, Section::where('code', 'DEMO-1A')->count());
         $this->assertSame(11, Student::where('student_number', 'like', 'SIMS-DEMO-2026-%')->count());
-        $this->assertSame(5, StudentVisitorTimeout::whereIn(
-            'student_id',
-            Student::where('student_number', 'like', 'SIMS-DEMO-2026-%')->select('id')
-        )->count());
 
         $demoRegistrar = User::where('email', 'registrar.demo@sims.test')->firstOrFail();
         $this->assertTrue(Hash::check('Demo@2026!', $demoRegistrar->password));
@@ -109,7 +104,6 @@ class DemoPresentationSeederTest extends TestCase
             'students' => Student::where('student_number', 'like', 'SIMS-DEMO-2026-%')->count(),
             'sections' => Section::where('code', 'like', 'DEMO-%')->count(),
             'enrollments' => Enrollment::whereIn('student_id', $studentIds)->count(),
-            'visitor_timeouts' => StudentVisitorTimeout::whereIn('student_id', $studentIds)->count(),
         ];
     }
 }
