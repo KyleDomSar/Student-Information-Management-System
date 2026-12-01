@@ -34,7 +34,6 @@ All permissions are enforced on the server. Hiding a button in the interface is 
 ### Student Module
 - Secure login and logout.
 - View personal profile, student number, program/course, year level, assigned section, and enrollment history.
-- Update permitted personal information.
 - Change account password.
 
 ### Administrator Module
@@ -311,7 +310,7 @@ Use fictional records only. These are local configuration examples, not pre-crea
 - Session IDs are regenerated after login and invalidated on logout.
 - CSRF protection is provided by Laravel's web middleware and Blade form tokens.
 - Student-owned information is queried through the authenticated user's student relationship.
-- Student self-service accepts only name and email. Academic identifiers and enrollment records remain staff-controlled.
+- Student Portal profile displays name and email as read-only information. Only authorized school personnel can update student identity and academic records; students can change their own password.
 - Only Administrators can manage user roles, activate/deactivate student accounts, delete eligible student records, and view audit logs.
 - Permanent student deletion is blocked when enrollment history exists.
 

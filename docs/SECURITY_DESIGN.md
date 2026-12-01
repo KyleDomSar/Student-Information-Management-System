@@ -36,6 +36,7 @@ A student cannot access another student's enrollment or profile by changing a UR
 | Stored or reflected XSS | Blade escaped output |
 | Sensitive data exposure | Input validation and limited collection of personal data |
 | Unauthorized record changes | Role checks, validation, and audit logging |
+| Student identity tampering | Student Portal has no name/email update route; authorized personnel manage identity fields |
 | Administrator lockout | Prevent self-deactivation and removal of the last active administrator |
 
 ## 4. Audit logging

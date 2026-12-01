@@ -7,7 +7,7 @@
 <div class="mb-4">
     <div class="eyebrow mb-1">PERSONAL INFORMATION</div>
     <h1 class="page-title mb-1">My Profile</h1>
-    <p class="muted mb-0">You may update permitted personal information. Official academic records remain under authorized staff control.</p>
+    <p class="muted mb-0">Your name and email are maintained by the school registrar. Contact authorized school personnel if your information needs correction.</p>
 </div>
 
 @if(!$student)
@@ -19,24 +19,21 @@
             <div><h2 class="h4 fw-bold mb-1">{{ $student->user->name }}</h2><div class="muted">{{ $student->student_number }}</div></div>
         </div>
 
-        <form method="POST" action="{{ route('student.profile.update') }}">
-            @csrf
-            @method('PATCH')
-            <h2 class="h6 fw-bold mb-3">Permitted personal information</h2>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label for="name" class="form-label small fw-semibold">Full name</label>
-                    <input id="name" name="name" value="{{ old('name', $student->user->name) }}" class="form-control" maxlength="255" required>
-                    @error('name')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
-                </div>
-                <div class="col-md-6">
-                    <label for="email" class="form-label small fw-semibold">Email address</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $student->user->email) }}" class="form-control" maxlength="255" required>
-                    @error('email')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
-                </div>
+        <h2 class="h6 fw-bold mb-3">Account information</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="small muted mb-1">Full name</div>
+                <div class="fw-semibold">{{ $student->user->name }}</div>
             </div>
-            <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-check2 me-1"></i> Save personal information</button>
-        </form>
+            <div class="col-md-6">
+                <div class="small muted mb-1">Email address</div>
+                <div class="fw-semibold text-break">{{ $student->user->email }}</div>
+            </div>
+        </div>
+        <div class="alert alert-info border-0 small mt-3 mb-0">
+            <i class="bi bi-info-circle me-1"></i>
+            Name and email changes must be requested from the registrar.
+        </div>
 
         <hr class="my-4">
         <h2 class="h6 fw-bold mb-3">Official academic information</h2>
