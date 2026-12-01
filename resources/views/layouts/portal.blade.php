@@ -4,18 +4,20 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#007A33">
+    <link rel="icon" type="image/png" href="{{ asset('images/cvsu-emblem.png') }}">
     <title>@yield('title', 'Dashboard') | {{ config('app.name', 'SIMS') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
             color-scheme: light;
-            --ink: #15243b;
-            --muted: #718096;
-            --brand: #3157d5;
-            --brand-dark: #2446b6;
-            --canvas: #f4f7fc;
-            --sidebar: #14233d;
-            --line: #e6ebf3;
+            --ink: #173522;
+            --muted: #6b7f70;
+            --brand: #007a33;
+            --brand-dark: #005a26;
+            --canvas: #f3f8f1;
+            --sidebar: #063b1d;
+            --line: #dfe9dc;
             --surface-shadow: 0 10px 28px rgba(25, 42, 70, .055);
         }
 
@@ -61,7 +63,7 @@
             display: flex;
             flex-direction: column;
             color: #d7e0ef;
-            background: linear-gradient(180deg, #192c4b 0%, #12213a 100%);
+            background: linear-gradient(180deg, #075629 0%, #04381a 100%);
             border-right: 1px solid rgba(255,255,255,.06);
             scrollbar-width: thin;
             scrollbar-color: rgba(255,255,255,.2) transparent;
@@ -88,12 +90,14 @@
             height: 39px;
             flex: 0 0 39px;
             border-radius: 12px;
-            background: linear-gradient(145deg, #5276f3, #3157d5);
+            background: linear-gradient(145deg, #00a83b, #007a33);
             color: #fff;
             font-size: 1rem;
             font-weight: 800;
-            box-shadow: 0 6px 14px rgba(49,87,213,.25);
+            box-shadow: 0 6px 14px rgba(0,122,51,.22);
         }
+        .brand-emblem { display: inline-grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: #fff; padding: 2px; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
+        .brand-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
         .sidebar-label {
             padding: 13px 12px 7px;
             color: #8fa0bb;
@@ -131,9 +135,9 @@
         }
         .sidebar .nav-link.active {
             border-color: rgba(255,255,255,.08);
-            background: rgba(111,143,255,.19);
+            background: rgba(0,200,83,.19);
             color: #fff;
-            box-shadow: inset 3px 0 0 #8ea6ff;
+            box-shadow: inset 3px 0 0 #ffd600;
         }
         .sidebar-footer {
             margin-top: auto;
@@ -222,9 +226,9 @@
             place-items: center;
             width: 44px;
             height: 44px;
-            border: 1px solid #e4eaff;
+            border: 1px solid #dcefe0;
             border-radius: 13px;
-            background: #eef2ff;
+            background: #eaf6ec;
             color: var(--brand);
             font-size: 1.15rem;
         }
@@ -247,14 +251,14 @@
         .btn-primary {
             background: var(--brand);
             border-color: var(--brand);
-            box-shadow: 0 4px 10px rgba(49,87,213,.13);
+            box-shadow: 0 4px 10px rgba(0,122,51,.13);
         }
         .btn-primary:hover, .btn-primary:focus {
             background: var(--brand-dark);
             border-color: var(--brand-dark);
         }
-        .btn-outline-primary { color: var(--brand); border-color: #c9d4f7; }
-        .btn-outline-primary:hover { background: #edf1ff; border-color: #b6c5f3; color: var(--brand-dark); }
+        .btn-outline-primary { color: var(--brand); border-color: #b8d8c0; }
+        .btn-outline-primary:hover { background: #eaf6ec; border-color: #a4cfaf; color: var(--brand-dark); }
         .btn-light { border: 1px solid var(--line); background: #f8faff; color: #42516a; }
         .btn-light:hover { background: #eef2f8; border-color: #d9e0eb; color: var(--ink); }
 
@@ -269,8 +273,8 @@
         textarea.form-control { min-height: auto; }
         .form-control::placeholder { color: #9aa7b9; }
         .form-control:focus, .form-select:focus {
-            border-color: #8ba2ef;
-            box-shadow: 0 0 0 .2rem rgba(49,87,213,.11);
+            border-color: #83bd91;
+            box-shadow: 0 0 0 .2rem rgba(0,122,51,.11);
         }
         .form-text { color: var(--muted); font-size: .78rem; }
         .form-check-input:checked { background-color: var(--brand); border-color: var(--brand); }
@@ -317,11 +321,12 @@
             color: #9aa7b9;
             background: #f4f6fa;
         }
-        :focus-visible { outline: 3px solid rgba(49,87,213,.3); outline-offset: 2px; }
+        :focus-visible { outline: 3px solid rgba(0,122,51,.30); outline-offset: 2px; }
 
         @media (max-width: 800px) {
             .sidebar { width: 76px; flex-basis: 76px; padding: 18px 9px; }
             .sidebar-brand { justify-content: center; padding: 0 0 24px; }
+            .brand-emblem { width: 42px; height: 42px; flex-basis: 42px; }
             .sidebar-brand .brand-text, .sidebar-label, .sidebar .nav-link span,
             .sidebar-footer .user-meta, .sidebar-footer .logout-label { display: none; }
             .sidebar .nav-link { justify-content: center; padding: 11px 5px; }
@@ -352,7 +357,7 @@
 <div class="portal-shell">
     <aside class="sidebar" aria-label="Main navigation">
         <a href="{{ auth()->user()->isStudent() ? route('student.dashboard', [], false) : route('admin.dashboard', [], false) }}" class="sidebar-brand" title="SIMS dashboard">
-            <span class="brand-mark">S</span><span class="brand-text">SIMS</span>
+            <span class="brand-emblem"><img src="{{ asset('images/cvsu-emblem.png') }}" alt="Cavite State University emblem"></span><span class="brand-text">SIMS</span>
         </a>
 
         @if(auth()->user()->isStudent())
